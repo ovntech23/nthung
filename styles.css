@@ -354,6 +354,13 @@ body {
     font-size: 16px;
 }
 
+.hero-controls {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
 .hero-button {
     padding: 12px 32px;
     border-radius: 999px;
@@ -365,10 +372,37 @@ body {
     cursor: pointer;
     transition: opacity 0.2s;
     box-shadow: 0 10px 30px -10px rgba(25, 138, 0, 0.5);
+    flex-shrink: 0;
 }
 
 .hero-button:hover {
     opacity: 0.9;
+}
+
+.hero-search {
+    flex: 1;
+    max-width: 400px;
+}
+
+.hero-search .search-input {
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    color: var(--color-foreground);
+    font-size: 16px;
+    padding: 12px 16px 12px 48px;
+}
+
+.hero-search .search-input:focus {
+    background: rgba(255, 255, 255, 0.15);
+    border-color: var(--color-primary);
+}
+
+.hero-search .search-input::placeholder {
+    color: rgba(255, 255, 255, 0.7);
+}
+
+.hero-search .search-input-icon {
+    color: rgba(255, 255, 255, 0.7);
 }
 
 /* Quick Access */
@@ -907,6 +941,17 @@ body {
         overflow-x: auto;
         overflow-y: hidden;
         position: relative;
+    }
+    
+    .hero-controls {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 16px;
+    }
+    
+    .hero-search {
+        max-width: 100%;
+        width: 100%;
     }
     
     .hamburger-menu {

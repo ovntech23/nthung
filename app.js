@@ -823,6 +823,26 @@ function setupEventListeners() {
         });
     }
     
+    // Hero Search Input
+    const heroSearchInput = document.getElementById('heroSearchInput');
+    if (heroSearchInput) {
+        heroSearchInput.addEventListener('input', (e) => {
+            handleSearch(e.target.value);
+        });
+        
+        heroSearchInput.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter') {
+                // Switch to search section when user presses Enter
+                switchSection('search');
+                // Also update the main search input
+                const mainSearchInput = document.getElementById('searchInput');
+                if (mainSearchInput) {
+                    mainSearchInput.value = e.target.value;
+                }
+            }
+        });
+    }
+    
     // Mobile Search Input
     const mobileSearchInput = document.getElementById('mobileSearchInput');
     if (mobileSearchInput) {
